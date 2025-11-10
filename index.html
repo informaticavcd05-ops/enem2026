@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ENEM 2026 — Painel Gamer</title>
+<style>
+:root{
+    --bg-1:#050507; /* near black */
+    --bg-2:#071126; /* deep navy */
+    --panel:#0e1420; /* card */
+    --glass: rgba(255,255,255,0.03);
+    --neon:#00e5ff; /* cyan neon */
+    --neon-2:#7c3aed; /* violet accent */
+    --muted: #cbd5e1;
+    --success:#00ff9e;
+}
+[data-theme='light']{
+    --bg-1:#f4f7fb;
+    --bg-2:#e6f0ff;
+    --panel:#ffffff;
+    --glass: rgba(0,0,0,0.03);
+    --neon:#0369a1;
+    --neon-2:#6d28d9;
+    --muted:#0f172a;
+    --success:#059669;
+}
+html,body{height:100%;}
+body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    color:var(--muted);
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(0,229,255,0.06), transparent 10%), linear-gradient(120deg,var(--bg-1), var(--bg-2));
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    box-sizing:border-box;
+    display:flex;
+    justify-content:center;
+}
+.wrap{
+    width:100%;
+    max-width:1150px;
+}
+.header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    padding:18px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    box-shadow:0 10px 30px rgba(2,6,23,0.6);
+}
+.logo{
+    width:64px;
+    height:64px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--neon),var(--neon-2));
+    display:flex;align-items:center;justify-content:center;color:#001;
+    font-weight:800;
+}
+.title{
+    color:#fff
+}
+.title h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:0.2px
+}
+.title p{
+    margin:2px 0 0 0;
+    font-size:13px;
+    opacity:0.9
+}
+.layout{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:18px;
+    margin-top:18px;
+}
+@media(max-width:980px){
+    .layout{
+        grid-template-columns:1fr;
+    }
+}
+.card{
+    background:var(--panel);
+    border-radius:12px;
+    padding:16px;
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow:0 8px 30px rgba(2,6,23,0.5);
+}
+.motiv{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center
+}
+.typing{
+    font-size:18px;
+    color:var(--neon);
+    min-height:44px;
+}
+.cursor{
+    display:inline-block;
+    width:2px;
+    height:22px;
+    background:var(--neon);
+    margin-left:6px;
+    animation:blink 1s steps(2) infinite
+}
+@keyframes blink{
+    50%{ opacity:0 }
+}
+.progressWrap{
+    width:220px
+}
+.progressLabel{
+    font-size:12px;
+    color:rgba(255,255,255,0.9)
+}
+.barBack{
+    height:12px;
+    background:rgba(255,255,255,0.03);
+    border-radius:12px;
+    overflow:hidden;
+    margin-top:8px
+}
+.barFill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--neon),var(--neon-2));
+    border-radius:12px;
+    transition:width .6s ease
+}
+.cron-rows{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:12px
+}
+.cron-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.03);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+}
+.c-day{
+    width:74px;
+    font-weight:700;
+    color:var(--neon);
+}
+.c-sub{
+    width:170px;
+    font-weight:700;
+    color:#fff
+}
+.c-topic{
+    flex:1;
+    color:var(--muted);
+    font-size:13px
+}
+/* Ajuste para centralizar o botão YouTube */
+.c-actions{
+    width:140px;
+    text-align:center;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+}
+
+/* 💡 NOVO: Estilo para replicar o logo do YouTube SÓ com CSS */
+.yt-logo-btn{
+    display:flex;
+    align-items:center;
+    background:transparent;
+    border:none; /* Remover borda padrão */
+    cursor:pointer;
+    padding:0; /* Remover padding padrão */
+}
+.yt-logo-btn .you{
+    font-weight:700;
+    color:#fff; /* Cor do You é branca no seu tema escuro */
+    font-size:16px;
+    letter-spacing:-0.4px;
+    line-height:1;
+}
+.yt-logo-btn .tube{
+    background:#ff0000; /* Cor vermelha oficial do YouTube */
+    color:#fff;
+    font-weight:700;
+    font-size:16px;
+    padding:3px 4px 3px 4px; /* Ajuste para criar o efeito retangular */
+    border-radius:4px;
+    line-height:1;
+    letter-spacing:-0.4px;
+    margin-left:3px; /* 🚀 AJUSTADO: Aumentei a margem para separar o "You" do fundo vermelho */
+    white-space:nowrap;
+    display:inline-block;
+}
+
+.chk{
+    width:20px;
+    height:20px;
+    accent-color:var(--neon);
+    transform:scale(1.05);
+    cursor:pointer
+}
+.fab{
+    position:fixed;
+    left:26px;
+    bottom:26px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--neon),var(--neon-2));
+    color:#001;
+    font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 40px rgba(2,6,23,0.6);
+    border:none;
+    cursor:pointer;
+    z-index:120
+}
+.fab:hover{
+    transform:scale(1.04)
+}
+.side-panel{
+    position:fixed;
+    left:-360px;
+    top:0;
+    width:360px;
+    height:100%;
+    padding:18px;
+    border-radius:0 12px 12px 0;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-right:1px solid rgba(255,255,255,0.04);
+    transition:left .28s ease;
+    z-index:150
+}
+.side-panel.open{
+    left:26px
+}
+.side-panel h3{
+    color:var(--neon);
+    margin-top:0
+}
+.side-link{
+    display:block;
+    padding:10px 12px;
+    border-radius:8px;
+    color:var(--muted);
+    text-decoration:none;
+    margin-bottom:8px
+}
+.side-link:hover{
+    background:rgba(255,255,255,0.02);
+    color:var(--neon-2)
+}
+.widgets{
+    display:flex;
+    flex-direction:column;
+    gap:12px
+}
+.stat{
+    display:flex;
+    justify-content:space-between;
+    align-items:center
+}
+.num{
+    font-size:20px;
+    font-weight:800;
+    color:var(--neon)
+}
+.notes-list{
+    max-height:340px;
+    overflow:auto;
+    display:flex;
+    flex-direction:column;
+    gap:8px
+}
+.note{
+    padding:10px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.02)
+}
+.btn-ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--muted);
+    padding:8px 10px;
+    border-radius:8px;
+    cursor:pointer
+}
+/* Rodapé removido */
+</style>
+</head>
+<body data-theme="dark">
+<div class="wrap">
+<div class="header">
+<div class="logo">EN</div>
+<div class="title"><h1>ENEM 2026</h1><p>Tony Ribeiro</p></div>
+<div style="margin-left:auto; text-align:right; color:rgba(255,255,255,0.85)">
+<div id="dateNow"></div>
+<div id="timeNow" style="font-size:12px; opacity:0.9"></div>
+</div>
+</div>
+<div class="layout">
+<div>
+<div class="card motiv">
+<div>
+<div style="font-size:12px; color:rgba(255,255,255,0.85)">Motivação</div>
+<div class="typing" id="motivText">---</div>
+</div>
+<div class="progressWrap">
+<div class="progressLabel">Progresso semanal</div>
+<div class="barBack"><div class="barFill" id="barFill"></div></div>
+<div style="text-align:right; font-size:12px; margin-top:6px; color:rgba(255,255,255,0.85)" id="barLabel">0%</div>
+</div>
+</div>
+<div class="card">
+<h2 style="margin:0 0 8px 0; color:var(--neon)">📅 Cronograma</h2>
+<div style="font-size:12px; color:rgba(255,255,255,0.8); margin-bottom:8px">Marque os dias que você estudou — clique "YouTube" para assistir aulas.</div>
+<div class="cron-rows" id="cronRows"></div>
+<div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+<button class="btn-ghost" onclick="marcarTudo()">Marcar hoje</button>
+<button class="btn-ghost" onclick="limparHoje()">Limpar hoje</button>
+</div>
+</div>
+<div class="card">
+<h2 style="color:var(--neon); margin:0 0 8px 0">📝 Anotação Rápida</h2>
+<textarea id="quickNote" placeholder="Escreva o que você aprendeu..." style="width:100%; height:110px; border-radius:8px; padding:10px; background:rgba(0,0,0,0.06); border:1px solid rgba(255,255,255,0.02); color:var(--muted)"></textarea>
+<div style="display:flex; gap:8px; margin-top:10px; align-items:center">
+<button onclick="saveQuickNote()">Salvar</button>
+<button class="btn-ghost" onclick="exportNotes()">Exportar</button>
+<div id="saveMsg" style="color:var(--success); font-weight:700"></div>
+</div>
+</div>
+</div>
+<aside class="widgets">
+<div class="card small">
+<div style="display:flex; justify-content:space-between; align-items:center">
+<div>
+<div style="font-size:12px; color:rgba(255,255,255,0.8)">Dias marcados</div>
+<div class="num" id="daysCount">0</div>
+</div>
+<div>
+<div style="font-size:12px; color:rgba(255,255,255,0.8)">Anotações</div>
+<div class="num" id="notesCount">0</div>
+</div>
+</div>
+<div style="margin-top:10px; font-size:13px; color:rgba(255,255,255,0.8)">Semana: <span id="weekRange"></span></div>
+</div>
+<div class="card small">
+<h3 style="margin:0 0 10px 0; color:var(--neon)">📈 Desempenho</h3>
+<div class="stat"><div class="label">Dias estudados</div><div class="num" id="statDays">0</div></div>
+<div style="height:12px"></div>
+<div class="stat"><div class="label">Constância</div><div class="num" id="statConst">0%</div></div>
+</div>
+<div class="card small">
+<h3 style="margin:0 0 8px 0; color:var(--neon)">🧾 Minhas anotações</h3>
+<div class="notes-list" id="notesList"></div>
+<div style="margin-top:8px; font-size:12px; color:rgba(255,255,255,0.6)">Clique numa anotação para editar ou excluir.</div>
+</div>
+</aside>
+</div>
+</div>
+<button class="fab" id="fab">≡</button>
+<div class="side-panel" id="sidePanel" aria-hidden="true">
+<h3>Menu Rápido</h3>
+<a href="#" class="side-link" onclick="focusCron()">📅 Ir para Cronograma</a>
+<a href="#" class="side-link" onclick="openNotesPanel()">🧠 Ver Anotações</a>
+<a href="#" class="side-link" onclick="toggleTheme()">🌓 Alternar Tema</a>
+<a href="#" class="side-link" onclick="resetAll()">⚠️ Resetar Dados</a>
+</div>
+<script>
+// Data
+const schedule = [
+{day:'Segunda', subject:'Matemática', topic:'Porcentagem e regra de três'},
+{day:'Terça', subject:'Português', topic:'Interpretação de texto'},
+{day:'Quarta', subject:'História', topic:'Brasil Colônia e guerras'},
+{day:'Quinta', subject:'Ciências', topic:'Física e Biologia'},
+{day:'Sexta', subject:'Redação', topic:'Treinar tema da semana'},
+{day:'Sábado', subject:'Geografia', topic:'Globalização e meio ambiente'},
+{day:'Domingo', subject:'Revisão', topic:'Resumo da semana'}
+];
+const LS_MARKS = 'en_marks_v2';
+const LS_NOTES = 'en_notes_v2';
+const LS_THEME = 'en_theme_v2';
+const LS_WEEK = 'en_week_v2';
+const LS_MOT = 'en_mot_v2';
+// Helpers
+const $ = id => document.getElementById(id);
+function getWeekId(d=new Date()){
+const jan4 = new Date(d.getFullYear(),0,4);
+const weekNo = Math.ceil((((d - jan4)/86400000) + jan4.getDay()+1)/7);
+return d.getFullYear() + '-W' + weekNo;
+}
+// Theme: gamer = dark default; allow toggle and auto-save
+function applyTheme(t){
+if(t==='auto'){
+const h = new Date().getHours();
+t = (h>=19||h<6)?'dark':'light';
+}
+document.documentElement.setAttribute('data-theme', t==='dark'? 'dark' : 'light');
+localStorage.setItem(LS_THEME, t);
+}
+// Função corrigida para alternar de forma simples entre dark e light
+function toggleTheme(){
+const cur = localStorage.getItem(LS_THEME) || 'dark';
+const next = (cur === 'dark' || cur === 'auto') ? 'light' : 'dark';
+applyTheme(next);
+}
+applyTheme(localStorage.getItem(LS_THEME) || 'dark');
+// Date/time
+function updateDate(){
+const d = new Date();
+$('dateNow').textContent = d.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'short'});
+$('timeNow').textContent = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+}
+updateDate();
+setInterval(updateDate,60000);
+// Motivation typing once per day
+const motivations = [
+'A constância vence o talento — um dia de cada vez.',
+'Cada hora estudada é uma hora a menos de arrependimento.',
+'Pequenos passos diários fazem grandes vitórias.',
+'Você é mais capaz do que imagina — foque hoje!',
+'Disciplina transforma intenção em resultado.'
+];
+function pickMot(){
+const today = new Date().toDateString();
+const stored = JSON.parse(localStorage.getItem(LS_MOT) || 'null');
+if(stored && stored.date===today) return stored.text;
+const t = motivations[Math.floor(Math.random()*motivations.length)];
+localStorage.setItem(LS_MOT, JSON.stringify({date:today, text:t}));
+return t;
+}
+async function typeInto(el, text, speed=18){
+el.textContent = '';
+for(let i=0;i<text.length;i++){
+el.textContent += text[i];
+await new Promise(r=>setTimeout(r,speed + Math.random()*20));
+}
+const c = document.createElement('span');
+c.className='cursor';
+el.appendChild(c);
+}
+// Render cronograma
+function loadMarks(){
+// reset weekly if week changed
+const curWeek = getWeekId();
+if(localStorage.getItem(LS_WEEK)!==curWeek){
+localStorage.setItem(LS_MARKS, JSON.stringify({}));
+localStorage.setItem(LS_WEEK, curWeek);
+}
+return JSON.parse(localStorage.getItem(LS_MARKS) || '{}');
+}
+function saveMarks(m){
+localStorage.setItem(LS_MARKS, JSON.stringify(m));
+}
+function renderCron(){
+const container = $('cronRows');
+container.innerHTML='';
+const marks = loadMarks();
+schedule.forEach((r, i)=>{
+const row = document.createElement('div');
+row.className='cron-row';
+const d = document.createElement('div');
+d.className='c-day';
+d.textContent = r.day;
+const s = document.createElement('div');
+s.className='c-sub';
+s.textContent = r.subject;
+const t = document.createElement('div');
+t.className='c-topic';
+t.textContent = r.topic;
+const a = document.createElement('div');
+a.className='c-actions';
+const cb = document.createElement('input');
+cb.type='checkbox';
+cb.className='chk';
+cb.checked = !!marks[i];
+cb.addEventListener('change', ()=>{
+const m = loadMarks();
+m[i] = cb.checked;
+saveMarks(m);
+updateAll();
+if(progressPercent()===100) celebratorySound();
+});
+// 💡 MUDANÇA: Criando o botão com o logo YouTube em CSS
+const yt = document.createElement('button');
+yt.className='yt-logo-btn'; // Classe alterada
+yt.innerHTML=`<span class="you">You</span><span class="tube">Tube</span>`; // Novo conteúdo
+yt.onclick = ()=> openYT(r.subject + ' ' + r.topic + ' ENEM');
+// Mudança na ordem e disposição
+a.appendChild(cb);
+a.appendChild(yt);
+row.appendChild(d);
+row.appendChild(s);
+row.appendChild(t);
+row.appendChild(a);
+container.appendChild(row);
+});
+}
+function progressPercent(){
+const marks = loadMarks();
+const done = Object.values(marks).filter(Boolean).length;
+return Math.round((done / schedule.length) * 100);
+}
+function updateTopBar(){
+const p = progressPercent();
+$('barFill').style.width = p + '%';
+$('barLabel').textContent = p + '%';
+}
+// Notes
+function saveQuickNote(){
+const txt = $('quickNote').value.trim();
+if(!txt) return;
+const list = JSON.parse(localStorage.getItem(LS_NOTES) || '[]');
+list.push({date:new Date().toLocaleString(), text:txt});
+localStorage.setItem(LS_NOTES, JSON.stringify(list));
+$('quickNote').value='';
+$('saveMsg').textContent='Salvo';
+setTimeout(()=>$('saveMsg').textContent='',1400);
+renderNotes();
+updateAll();
+}
+function renderNotes(){
+const list = JSON.parse(localStorage.getItem(LS_NOTES) || '[]').slice().reverse();
+const container = $('notesList');
+container.innerHTML='';
+if(list.length===0){
+container.innerHTML='<div style="opacity:.9">Nenhuma anotação ainda</div>';
+$('notesCount').textContent=0;
+return;
+}
+list.forEach((n, idx)=>{
+const el = document.createElement('div');
+el.className='note';
+el.innerHTML = `<div style="font-size:12px;color:var(--neon);font-weight:700">${n.date}</div><div style="margin-top:6px">${escapeHtml(n.text)}</div>`;
+el.onclick = ()=>{
+const newT = prompt('Editar anotação (apagar todo texto para remover):', n.text);
+if(newT===null) return;
+const orig = JSON.parse(localStorage.getItem(LS_NOTES) || '[]');
+const origIdx = orig.length - 1 - idx;
+if(newT.trim()===''){
+orig.splice(origIdx,1);
+} else {
+orig[origIdx].text = newT;
+}
+localStorage.setItem(LS_NOTES, JSON.stringify(orig));
+renderNotes();
+updateAll();
+};
+container.appendChild(el);
+});
+$('notesCount').textContent = list.length;
+}
+function exportNotes(){
+const data = localStorage.getItem(LS_NOTES) || '[]';
+const blob = new Blob([data], {type:'application/json'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href=url;
+a.download='anotacoes-enem.json';
+a.click();
+URL.revokeObjectURL(url);
+}
+// Stats
+function updateStats(){
+const marks = loadMarks();
+const done = Object.values(marks).filter(Boolean).length;
+$('daysCount').textContent = done;
+$('statDays').textContent = done;
+const pct = progressPercent();
+$('statConst').textContent = pct + '%';
+$('notesCount').textContent = JSON.parse(localStorage.getItem(LS_NOTES) || '[]').length;
+$('weekRange').textContent = getWeekRange();
+}
+function getWeekRange(d=new Date()){
+const curr = new Date(d);
+const day = curr.getDay();
+const diffToMon = day===0? -6 : 1-day;
+const mon = new Date(curr.getFullYear(), curr.getMonth(), curr.getDate()+diffToMon);
+const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+6);
+const fmt = dt => dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+return `${fmt(mon)} — ${fmt(sun)}`;
+}
+function updateAll(){
+renderCron();
+renderNotes();
+updateTopBar();
+updateStats();
+}
+// YouTube helper function
+function openYT(q){
+window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank');
+}
+// FAB & side panel
+const fab = $('fab');
+const panel = $('sidePanel');
+let open = false;
+fab.addEventListener('click', ()=>{
+open = !open;
+panel.classList.toggle('open', open);
+});
+document.addEventListener('click', (e)=>{
+if(open && !panel.contains(e.target) && e.target !== fab){
+panel.classList.remove('open');
+open=false;
+}
+});
+// Other controls
+function marcarTudo(){
+const day = new Date().getDay();
+const idx = day===0? 6 : day-1;
+const marks = loadMarks();
+marks[idx] = true;
+saveMarks(marks);
+updateAll();
+if(progressPercent()===100) celebratorySound();
+}
+function limparHoje(){
+const day = new Date().getDay();
+const idx = day===0?6:day-1;
+const marks = loadMarks();
+marks[idx] = false;
+saveMarks(marks);
+updateAll();
+}
+// Reset function
+function resetAll(){
+if(!confirm('Tem certeza? Isso apagará dados salvos no navegador.')) return;
+localStorage.removeItem(LS_MARKS);
+localStorage.removeItem(LS_NOTES);
+localStorage.removeItem(LS_WEEK);
+localStorage.removeItem(LS_MOT);
+updateAll();
+}
+// Utilities
+function escapeHtml(s){
+return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('/>','&gt;');
+}
+// Celebratory sound
+let audioCtx;
+function celebratorySound(){
+try{
+if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const o = audioCtx.createOscillator();
+const g = audioCtx.createGain();
+o.type='sine';
+o.frequency.value = 880;
+o.connect(g);
+g.connect(audioCtx.destination);
+g.gain.setValueAtTime(0, audioCtx.currentTime);
+g.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime+0.02);
+o.start();
+o.frequency.exponentialRampToValueAtTime(660, audioCtx.currentTime+0.15);
+o.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime+0.35);
+g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.8);
+setTimeout(()=>o.stop(),900);
+}catch(e){
+console.warn('Audio falhou', e);
+}
+}
+// Boot
+updateAll();
+typeInto($('motivText'), pickMot());
+$('dateNow').textContent = new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'short'});
+$('timeNow').textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+setInterval(()=>{$('timeNow').textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})},60000);
+// small helpers referenced by side-links
+function focusCron(){
+panel.classList.remove('open');
+open=false;
+document.querySelector('.card.cron-rows')?.scrollIntoView({behavior:'smooth'});
+}
+function openNotesPanel(){
+panel.classList.remove('open');
+open=false;
+window.scrollTo({top: document.getElementById('notesList').offsetTop - 60, behavior:'smooth'});
+}
+function abrirExplicacoes(){
+alert('Use a seção de explicações — futura aba dedicada possível.');
+}
+</script>
+</body>
+</html>
